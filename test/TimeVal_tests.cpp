@@ -3,6 +3,29 @@
 
 using namespace MidiScore;
 
+TEST_CASE("Double TimeVals", "[TimeVal]")
+{
+  REQUIRE(Double(TimeVal::QQQ) == TimeVal::SEMIQUAVER);
+  REQUIRE(Double(TimeVal::SEMIQUAVER) == TimeVal::QUAVER);
+  REQUIRE(Double(TimeVal::QUAVER) == TimeVal::CROTCHET);
+  REQUIRE(Double(TimeVal::CROTCHET) == TimeVal::MINIM);
+  REQUIRE(Double(TimeVal::MINIM) == TimeVal::SEMIBREVE);
+  REQUIRE(Double(TimeVal::SEMIBREVE) == TimeVal::SB2);
+  REQUIRE(Double(TimeVal::SB2) == TimeVal::SB4);
+}
+TEST_CASE("Double triplet TimeVals", "[TimeVal]")
+{
+  REQUIRE(Double(TimeVal::SEMI_TRIPLET) == TimeVal::QUAVER_TRIPLET);
+  REQUIRE(Double(TimeVal::QUAVER_TRIPLET) == TimeVal::CROTCHET_TRIPLET);
+}
+
+TEST_CASE("Triplet TimeVals to string", "[TimeVal]")
+{
+  REQUIRE(TimeValString(TimeVal::SEMI_TRIPLET) == "qq3");
+  REQUIRE(TimeValString(TimeVal::QUAVER_TRIPLET) == "q3");
+  REQUIRE(TimeValString(TimeVal::CROTCHET_TRIPLET) == "c3");
+}
+
 TEST_CASE("Time val to string", "[TimeVal]")
 {
   // Convert internal duration value to string recognised by
