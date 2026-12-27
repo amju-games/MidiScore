@@ -156,81 +156,105 @@ OrnamentType OrnamentAnalyzer::classifySequence(
     int maxGraceDurationTicks,
     int maxGap)
 {
-    size_t count = end - start + 1;
+  size_t count = end - start + 1;
 
-    // 1. Single rapid note before a main note -> Grace Note
-    if (count == 1) {
-        if (start + 1 < notes.size()) {
-            int pitchDiff = std::abs(notes[start].pitch - notes[start + 1].pitch);
-            //double timeToNext = notes[start + 1].start_time - notes[start].start_time;
-            int timeToNextTicks = notes[start + 1].start_tick - notes[start].start_tick;
-            if (pitchDiff <= 2 && timeToNextTicks <= maxGap) {
-                return OrnamentType::GraceNote;
-            }
-            else
-            {
-              std::cout << "Grace note detector: pitch diff: " 
-                << pitchDiff
-                << " timeToNext: " << timeToNextTicks
-                << " maxGap: " << maxGap 
-                << "\n";
-            }
-        }
-        return OrnamentType::None;
+  // 1. Single rapid note before a main note -> Grace Note
+  if (count == 1) 
+  {
+    if (start + 1 < notes.size()) 
+    {
+      int pitchDiff = 
+        std::abs(notes[start].pitch - notes[start + 1].pitch);
+
+      int timeToNextTicks = 
+        notes[start + 1].start_tick - 
+        notes[start].start_tick;
+
+      if (pitchDiff <= 2 && timeToNextTicks <= maxGap) 
+      {
+          return OrnamentType::GraceNote;
+      }
+      else
+      {
+        /*
+        std::cout << "Grace note detector: pitch diff: " 
+          << pitchDiff
+          << " timeToNext: " << timeToNextTicks
+          << " maxGap: " << maxGap 
+          << "\n";
+        */
+      }
     }
+    return OrnamentType::None;
+  }
 
-    // Calculate consecutive interval steps between adjacent notes
-    std::vector<int> steps;
-    for (size_t k = start; k < end; ++k) {
-        steps.push_back(notes[k + 1].pitch - notes[k].pitch);
+  // Calculate consecutive interval steps between adjacent notes
+  std::vector<int> steps;
+  for (size_t k = start; k < end; ++k) 
+  {
+    steps.push_back(notes[k + 1].pitch - notes[k].pitch);
+  }
+
+  auto validStep = [](int s) { return std::abs(s) >= 1 && std::abs(s) <= 2; };
+
+  // 2. Three notes (2 steps) -> Mordent [+step, -step] or [-step, +step]
+  if (count == 3) 
+  {
+    if (steps[0] == -steps[1] && validStep(steps[0])) 
+    {
+        return OrnamentType::Mordent;
     }
+  }
 
-    auto validStep = [](int s) { return std::abs(s) >= 1 && std::abs(s) <= 2; };
+  // 3. Four notes (3 steps) -> Turn (Standard or Inverted)
+  if (count == 4 && 
+      validStep(steps[0]) && validStep(steps[1]) && validStep(steps[2])) 
+  {
+    bool standardTurn = (steps[0] < 0 && steps[1] < 0 && steps[2] > 0);
+    bool invertedTurn = (steps[0] > 0 && steps[1] > 0 && steps[2] < 0);
 
-    // 2. Three notes (2 steps) -> Mordent [+step, -step] or [-step, +step]
-    if (count == 3) {
-        if (steps[0] == -steps[1] && validStep(steps[0])) {
-            return OrnamentType::Mordent;
-        }
+    if (standardTurn || invertedTurn) {
+      return OrnamentType::Turn;
     }
-    // 3. Four notes (3 steps) -> Turn (Standard or Inverted)
-    if (count == 4 && validStep(steps[0]) && validStep(steps[1]) && validStep(steps[2])) {
-        bool standardTurn = (steps[0] < 0 && steps[1] < 0 && steps[2] > 0);
-        bool invertedTurn = (steps[0] > 0 && steps[1] > 0 && steps[2] < 0);
+  }
 
-        if (standardTurn || invertedTurn) {
-            return OrnamentType::Turn;
-        }
+  // 4. Five notes (4 steps) -> 5-Note Turn starting on principal note
+  if (count == 5 && 
+      validStep(steps[0]) && validStep(steps[1]) && 
+      validStep(steps[2]) && validStep(steps[3])) 
+  {
+    bool fiveNoteTurn = (steps[0] > 0 && steps[1] < 0 && steps[2] < 0 && steps[3] > 0);
+    if (fiveNoteTurn) 
+    {
+      return OrnamentType::Turn;
     }
+  }
 
-    // 4. Five notes (4 steps) -> 5-Note Turn starting on principal note
-    if (count == 5 && validStep(steps[0]) && validStep(steps[1]) && validStep(steps[2]) && validStep(steps[3])) {
-        bool fiveNoteTurn = (steps[0] > 0 && steps[1] < 0 && steps[2] < 0 && steps[3] > 0);
-        if (fiveNoteTurn) {
-            return OrnamentType::Turn;
-        }
+  // 5. Four or more alternating notes -> Trill
+  if (count >= 4) 
+  {
+    bool isAlternating = true;
+    for (size_t k = 0; k < steps.size(); ++k) 
+    {
+      if (!validStep(steps[k])) 
+      {
+        isAlternating = false;
+        break;
+      }
+      if (k > 0 && ((steps[k] > 0) == (steps[k - 1] > 0))) 
+      {
+        isAlternating = false; // Same direction twice = not alternating
+        break;
+      }
     }
-
-    // 5. Four or more alternating notes -> Trill
-    if (count >= 4) {
-        bool isAlternating = true;
-        for (size_t k = 0; k < steps.size(); ++k) {
-            if (!validStep(steps[k])) {
-                isAlternating = false;
-                break;
-            }
-            if (k > 0 && ((steps[k] > 0) == (steps[k - 1] > 0))) {
-                isAlternating = false; // Same direction twice = not alternating
-                break;
-            }
-        }
-        if (isAlternating) {
-            return OrnamentType::Trill;
-        }
+    if (isAlternating) 
+    {
+      return OrnamentType::Trill;
     }
+  }
 
-    // Not one of the above, but some kind of run of grace notes.
-    return OrnamentType::GraceRun;
+  // Not one of the above, but some kind of run of grace notes.
+  return OrnamentType::GraceRun;
 }
 
 void OrnamentAnalyzer::recordOrnament(
