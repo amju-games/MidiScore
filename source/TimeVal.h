@@ -21,6 +21,9 @@ enum class TimeVal
   SB4
 };
 
+// Return the TimeVal with double the duration of tv.
+TimeVal Double(TimeVal tv);
+
 // * TimeValString *
 // Return string for timeval, in juliet notation format, suitable for
 //  makescore.
