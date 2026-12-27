@@ -29,6 +29,7 @@ static const auto POLY = "--poly";
 static const auto SPLITPOLY = "--splitpoly";
 static const auto STAC = "--stac";
 static const auto ORN = "--orn";
+static const auto NODATE = "--nodate";
 
 static const auto USAGE_STRING = 
 R"(midiscore - convert midi file to juliet compact notation.
@@ -59,6 +60,7 @@ Options:
                   separate tracks.
   --stac        Prefer staccato notation where possible.
   --orn         Mark up ornaments (grace notes, trills, turns, mordents).
+  --nodate      No date/timestamp in output.
 )";
 
 static std::string NowToString()
@@ -81,10 +83,16 @@ static std::string NowToString()
 
 void OutputCommandLine(const commandline& cl)
 {
-  std::cout << "// Created by MIDISCORE by Juliet, "
-    << NowToString()
-    << "\n";
+  std::cout << "// Created by MIDISCORE by Juliet";
 
+  if (!cl.contains(NODATE))
+  {
+    std::cout << ", " << NowToString();
+  }
+
+  std::cout  << "\n";
+
+  // Output command-line options so we know how we got this output.
   std::cout << "// ";
   const auto& strs = cl.strings();
   for (const auto& s : strs)
