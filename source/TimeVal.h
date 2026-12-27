@@ -8,10 +8,13 @@ enum class TimeVal
 {
   NONE,
 
-  QQQ,
-  SEMIQUAVER,
-  QUAVER,
-  CROTCHET,
+  QQQ,              // tpq/8
+  SEMI_TRIPLET,     // tpq/6: three 'semiquavers' in time of one quaver
+  SEMIQUAVER,       // tpq/4
+  QUAVER_TRIPLET,   // tpq/3: three 'quavers' in time of one crotchet
+  QUAVER,           // tpq/2
+  CROTCHET_TRIPLET, // tpq*2/3: three 'crotchets' in time of one minim
+  CROTCHET,         // tpq
   MINIM,
   SEMIBREVE,
   SB2,
