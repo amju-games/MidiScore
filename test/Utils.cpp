@@ -50,5 +50,41 @@ Event tie(int start)
   e.m_end = start + e.m_duration;
   return e;
 }
+
+int secondsToTicks(double sec, int tpq, double bpm)
+{
+  double beatsPerSecond = bpm / 60.0;
+  double beats = sec * beatsPerSecond;
+  int ticks = static_cast<int>(std::round(beats * tpq));
+  return ticks;
+}
+
+// Helper function to append a note to a MIDI track
+void appendTestNote(
+  smf::MidiFile& midi, 
+  int track, 
+  int pitch, 
+  double startTimeSec, 
+  double durationSec, 
+  int ticksPerQuarter,
+  double bpm) 
+{
+  smf::MidiEvent on, off;
+  on.makeNoteOn(0, pitch, 100);
+  on.seconds = startTimeSec;
+  on.tick = secondsToTicks(startTimeSec, ticksPerQuarter, bpm);
+
+  //static_cast<int>(startTimeSec * 2.0 * ticksPerQuarter); 
+  // assumes 120 BPM (2 ticks/ms @ 480 TPQ)
+
+  off.makeNoteOff(0, pitch);
+  off.seconds = startTimeSec + durationSec;
+  off.tick = secondsToTicks(startTimeSec + durationSec, ticksPerQuarter, bpm);
+
+  //static_cast<int>((startTimeSec + durationSec) * 2.0 * ticksPerQuarter);
+
+  midi[track].append(on);
+  midi[track].append(off);
+}
 }
 

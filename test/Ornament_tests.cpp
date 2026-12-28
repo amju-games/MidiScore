@@ -1,22 +1,8 @@
 #include "catch.hpp"
 #include "Ornament.h"
+#include "Utils.h"
 
 using namespace MidiScore;
-
-// Helper function to append a note to a MIDI track
-void appendTestNote(smf::MidiFile& midi, int track, int pitch, double startTimeSec, double durationSec, int ticksPerQuarter = 480) {
-    smf::MidiEvent on, off;
-    on.makeNoteOn(0, pitch, 100);
-    on.seconds = startTimeSec;
-    on.tick = static_cast<int>(startTimeSec * 2.0 * ticksPerQuarter); // assumes 120 BPM (2 ticks/ms @ 480 TPQ)
-
-    off.makeNoteOff(0, pitch);
-    off.seconds = startTimeSec + durationSec;
-    off.tick = static_cast<int>((startTimeSec + durationSec) * 2.0 * ticksPerQuarter);
-
-    midi[track].append(on);
-    midi[track].append(off);
-}
 
 TEST_CASE("OrnamentAnalyzer: multi-bar ornament detection", 
     "[OrnamentAnalyzer]") 
