@@ -1,6 +1,8 @@
 #pragma once
 
 #include <string>
+#include <tuple>
+#include <vector>
 
 namespace MidiScore
 {
@@ -34,12 +36,22 @@ std::string TimeValString(TimeVal t, int dots = 0);
 TimeVal GetTimeValFromString(const std::string& s);
 
 // * CalcTpqMultipleForTimeVal *
-// Calc tpq multiplied according to the TimeVal. A crotchet time val means
-//  a multiplier of 1; minim multiplies by 2, quaver multiplies by 0.5, etc.
-// All the arithmetic uses ints, and event start times and durations are ints,
-//  so there are no float precision issues to worry about.
+// Calc tpq multiplied by the TimeVal. A crotchet time val means
+//  a multiplier of 1; minim multiplies by 2, 
+//  quaver multiplies by 0.5, etc.
+// All the arithmetic uses ints, and event start times and durations 
+//  are ints, so there are no float precision issues to worry about.
 //
 // E.g.: CalcTpqMultipleForTimeVal(16, <minim>) => 32
+// E.g.: CalcTpqMultipleForTimeVal(100, <quaver>) => 50
 int CalcTpqMultipleForTimeVal(int tpq, TimeVal t);
+
+// * CalcTpqMultiples *
+// Return vec of all multiples of the given tpq.
+// Each tuple returned is: <ticks, TimeVal, num dots>. 
+// If withDots is true, the vec includes dotted time values.
+// If withTriplets is true, the vec includes triplet time values.
+const std::vector<std::tuple<int, TimeVal, int>>
+  CalcTpqMultiples(int tpq, bool withDots = true, bool withTriplets = false);
 }
 
