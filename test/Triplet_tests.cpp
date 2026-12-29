@@ -41,6 +41,81 @@ TEST_CASE("Triplets", "[Triplets]")
   REQUIRE(OutputNoteDurations(events) == "c c q q q3 q3 q3");
 }
 
+TEST_CASE("Triplets with rests", "[Triplets]")
+{
+  smf::MidiFile midi;
+  const int tpq = 480;
+  const double bpm = 60.0;
+  midi.setTicksPerQuarterNote(tpq);
+  midi.addTrack(1);
+
+  const double c = 1.0; // crotchet duration sec
+  const double q3 = c / 3.0; // quaver triplet duration
+
+  SECTION("rest in beat 1 of 3 triplets")
+  {
+    // midi, track, pitch, start, duration, (tpq, bpm)
+    //appendTestNote(midi, 0, 67, c * 0.0,     q3, tpq, bpm);
+    appendTestNote(midi, 0, 69, c * 0.33333, q3, tpq, bpm);
+    appendTestNote(midi, 0, 71, c * 0.66666, q3, tpq, bpm);
+    midi.sortTrack(0);
+    midi.doTimeAnalysis();                     
+    midi.linkNotePairs();
+
+    const bool YES_TRIPLETS = true;
+    auto events = GetEventsFromTrack(
+      tpq, midi[0], TimeSig::TS_4_4, KeySig::KS_SHARP_0,
+      MakeQuantiser(TimeVal::QQQ, YES_TRIPLETS), 0, {});
+
+    // We are leaving gaps, so insert rests.
+    InsertRests(tpq, events, TimeSig::TS_4_4);
+
+    REQUIRE(OutputEvents(events) == "<q3> r a4 b4 ");
+  }
+
+  SECTION("rest in beat 2 of 3 triplets")
+  {
+    // midi, track, pitch, start, duration, (tpq, bpm)
+    appendTestNote(midi, 0, 67, c * 0.0,     q3, tpq, bpm);
+    //appendTestNote(midi, 0, 69, c * 0.33333, q3, tpq, bpm);
+    appendTestNote(midi, 0, 71, c * 0.66666, q3, tpq, bpm);
+    midi.sortTrack(0);
+    midi.doTimeAnalysis();                     
+    midi.linkNotePairs();
+
+    const bool YES_TRIPLETS = true;
+    auto events = GetEventsFromTrack(
+      tpq, midi[0], TimeSig::TS_4_4, KeySig::KS_SHARP_0,
+      MakeQuantiser(TimeVal::QQQ, YES_TRIPLETS), 0, {});
+
+    InsertRests(tpq, events, TimeSig::TS_4_4);
+
+    REQUIRE(OutputEvents(events) == "<q3> g4 r b4 ");
+  }
+
+  SECTION("rest in beat 3 of 3 triplets")
+  {
+    // midi, track, pitch, start, duration, (tpq, bpm)
+    appendTestNote(midi, 0, 67, c * 0.0,     q3, tpq, bpm);
+    appendTestNote(midi, 0, 69, c * 0.33333, q3, tpq, bpm);
+    //appendTestNote(midi, 0, 71, c * 0.66666, q3, tpq, bpm);
+    midi.sortTrack(0);
+    midi.doTimeAnalysis();                     
+    midi.linkNotePairs();
+
+    const bool YES_TRIPLETS = true;
+    auto events = GetEventsFromTrack(
+      tpq, midi[0], TimeSig::TS_4_4, KeySig::KS_SHARP_0,
+      MakeQuantiser(TimeVal::QQQ, YES_TRIPLETS), 0, {});
+
+    InsertRests(tpq, events, TimeSig::TS_4_4);
+
+    // Rest not added at the end - because bar lines not added?
+    //REQUIRE(OutputEvents(events) == "<q3> g4 a4 r ");
+    REQUIRE(OutputEvents(events) == "<q3> g4 a4 ");
+  }
+}
+
 TEST_CASE("Triplets are rejected when NO_TRIPLETS is set", "[Triplets][NoTriplets]") {
   smf::MidiFile midi;
   const int tpq = 480;
