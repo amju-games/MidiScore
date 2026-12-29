@@ -1,0 +1,435 @@
+// Created by MIDISCORE by Juliet
+// ./midiscore /Users/juliet/ek1.mid --track 1 --timesig 4/4 --grid --triplets --quant qqq 
+// Output track 1 only.
+// Quantising to: qqq
+// Split poly track 1, creating 3 new tracks. Total num tracks in midi is now: 8
+// New track to output: 5
+// TPQ: 384
+// Ornamentation duration: 48 ticks (1/8 crotchet)
+// Found ornaments: 12
+// Num bars: 137
+// Insert <qq_grace> g5  (time 12650) at event: <q> f5+ in bar 9
+// Insert <qq_grace> b5  (time 13418) at event: <q> a5 in bar 9
+// Insert <qq_grace> d6  (time 14186) at event: <q> c6 in bar 10
+// Insert <qq_grace> d5  (time 16874) at event: | in bar 11
+// Insert <qq_grace> c5  (time 17642) at event: <c> b4 in bar 12
+// Insert <qq_grace> b4  (time 18410) at event: | in bar 12
+// Insert <qq_grace> g5  (time 127850) at event: <q> f5+ in bar 84
+// Insert <qq_grace> b5  (time 128618) at event: <q> a5 in bar 84
+// Insert <qq_grace> d6  (time 129386) at event: <q> c6 in bar 85
+// Insert <qq_grace> d5  (time 132074) at event: | in bar 86
+// Insert <qq_grace> c5  (time 132842) at event: <c> b4 in bar 87
+// Insert <qq_grace> b4  (time 133610) at event: | in bar 87
+page-w 411.000000
+// ** STAVE 0 **
+stave clef-t 4/4 key-s-1
+<c> g5 <q> r d5 <c> g5 <q> r d5 |
+
+// Bar 2
+<q> g5 d5 g5 b5 <c> d6 r |
+
+// Bar 3
+<c> c6 <q> r a5 <c> c6 <q> r a5 |
+
+// Bar 4
+<q> c6 a5 f5+ a5 <c> d5 r |
+
+// Bar 5
+<q> g5 r <c.> g5 <q> b5 a5 g5 |
+
+// Bar 6
+<q> g5 f5+ <c.> f5+ <q> a5 c6 f5+ |
+
+// Bar 7
+<q> a5 g5 <c.> g5 <q> b5 a5 g5 |
+
+// Bar 8
+<q> g5 f5+ <c.> f5+ <q> a5 c6 f5+ |
+
+// Bar 9
+<q> g5 <qq.> g5 <qqq> r <qq_grace> g5  <q> f5+ <qq> e5 f5+ <q> g5 <qq.> g5 <qqq> r <qq_grace> b5  <q> a5 <qq> g5 a5 |
+
+// Bar 10
+<q> b5 <qq.> b5 <qqq> r <qq_grace> d6  <q> c6 <qq> b5 c6 <c> d6 r |
+
+// Bar 11
+<m> d5 <c.> e5 t <qq.> e5 <qqq> r <qq_grace> d5  |
+
+// Bar 12
+<c> c5 <q.> c5 t <qq3> c5 <qqq> r <qq_grace> c5  <c> b4 <q.> b4 t <qq3> b4 <qqq> r <qq_grace> b4  |
+
+// Bar 13
+<c> a4 a4 <q> g4 f4+ e4 f4+ |
+
+// Bar 14
+<q> g4 r a4 r b4 r <c> r |
+
+// Bar 15
+<m> d5 e5 |
+
+// Bar 16
+<q> d5 c5 c5 c5 c5 b4 b4 b4 |
+
+// Bar 17
+<q> b4 a4 a4 a4 g4 f4+ e4 f4+ |
+
+// Bar 18
+<m> g4 t <q> g4 <qq> g4 <qqq> f4+ g4 <q> a4 f4+ |
+
+// Bar 19
+<m> b4 t <q> b4 <qq> b4 <qqq> a4 b4 <q> c5 a4 |
+
+// Bar 20
+<m> d5 <c> e5 f5+ |
+
+// Bar 21
+<c> g5 a5 b5 c6+ |
+
+// Bar 22
+<c.> d6 <q> a5 <q.> c6+ <qq> a5 <q.> c6+ <qq> a5 |
+
+// Bar 23
+<c.> d6 <q> a5 <q.> c6+ <qq> a5 <q.> c6+ <qq> a5 |
+
+// Bar 24
+<q> d6 <c> d6 d6 d6 <q> d6 t |
+
+// Bar 25
+<q> d6 <c> d6 d6 d6 <q> d6 |
+
+// Bar 26
+<q> c6+ a5 d6 a5 c6+ a5 d6 a5 |
+
+// Bar 27
+<q> c6+ a4 a4 a4 <c> a4 r |
+
+// Bar 28
+<c.> a5 <qq3> g5 f5+ e5 <q> d5 r b5 r |
+
+// Bar 29
+<q> g5 r e5 r a5 r <c> r |
+
+// Bar 30
+<c.> f5+ <qq3> e5 d5 c5+ <q> b4 r g5 r |
+
+// Bar 31
+<m> f5+ <c> e5 r |
+
+// Bar 32
+<q> r a5 a5 a5 a5 a5 a5 a5 |
+
+// Bar 33
+<q> a5 a5 a5 a5 a5 a5 b5 c6+ |
+
+// Bar 34
+<q> c6+ d6 r b5 b5 a5 r c5+ |
+
+// Bar 35
+<c> d5 <q> r a5 d6 c6+ b5 a5 |
+
+// Bar 36
+<q> b5 a5 r a5 a5 a5 a5 a5 |
+
+// Bar 37
+<q> b5 a5 r a5 d6 c6+ b5 a5 |
+
+// Bar 38
+<q> b5 a5 r a5 a5 a5 a5 a5 |
+
+// Bar 39
+<q> b5 a5 <c> r <c.> b5 <qq3> a5 g5 f5+ |
+
+// Bar 40
+<c> g5 r <c.> a5 <qq3> g5 f5+ e5 |
+
+// Bar 41
+<c> f5+ r <q> b5 <qq> c6+ d6 <q> c6+ b5 |
+
+// Bar 42
+<q> b5 a5 f5+ a5 a5 g5 f5+ e5 |
+
+// Bar 43
+<c> d5 <q> r a5 d6 c6+ b5 a5 |
+
+// Bar 44
+<q> b5 a5 r a5 a5 a5 a5 a5 |
+
+// Bar 45
+<q> b5 a5 r a5 d6 c6+ b5 a5 |
+
+// Bar 46
+<q> b5 a5 r a5 a5 a5 a5 a5 |
+
+// Bar 47
+<q> b5 a5 <c> r <c.> b5 <qq3> a5 g5 f5+ |
+
+// Bar 48
+<c> g5 r <c.> a5 <qq3> g5 f5+ e5 |
+
+// Bar 49
+<c> f5+ r <q> b5 <qq> c6+ d6 <q> c6+ b5 |
+
+// Bar 50
+<q> b5 a5 f5+ a5 a5 g5 f5+ e5 |
+
+// Bar 51
+<q> d5 a4 b4 c5+ d5 d5 e5 <qq> d5 e5 |
+
+// Bar 52
+<q> f5+ c5+ d5 e5 f5+ f5+ g5 <qq> f5+ g5 |
+
+// Bar 53
+<q> a5 a5 a5+ <qq> g5+ a5+ <c> b5 r |
+
+// Bar 54
+<c.> b4 <q> e5 d5 c5+ b4 a4 |
+
+// Bar 55
+<q> d5 r f5+ r d5 r <c> r |
+
+// Bar 56
+<c> d5 <q> r a4 <c> d5 <q> r a4 |
+
+// Bar 57
+<q> d5 a4 d5 f5+ <c> a5 r |
+
+// Bar 58
+<c> a5 <q> r f5+ <c> a5 <q> r f5+ |
+
+// Bar 59
+<q> a5 f5+ d5+ f5+ <c> b4 r |
+
+// Bar 60
+<c> r <q> r g5 c6 b5 a5 g5 |
+
+// Bar 61
+<q> a5 g5 r g5 g5 g5 g5 g5 |
+
+// Bar 62
+<q> a5 g5 r g5 c6 b5 a5 g5 |
+
+// Bar 63
+<q> a5 g5 r g5 g5 g5 g5 g5 |
+
+// Bar 64
+<q> a5 g5 r g5 c6 b5 a5 g5 |
+
+// Bar 65
+<q> a5 g5+ r g5+ g5+ g5+ g5+ g5+ |
+
+// Bar 66
+<q> b5 a5 r a5 c6 a5+ a5 g5 |
+
+// Bar 67
+<q> g5 f5+ r f5+ f5+ f5+ f5+ f5+ |
+
+// Bar 68
+<q> a5 g5 r d5+ g5 f5 d5+ d5 |
+
+// Bar 69
+<q> d5 c5+ r c5+ c5+ c5+ c5+ c5+ |
+
+// Bar 70
+<q> e5 d5 r d4 e4 f4+ g4 a4 |
+
+// Bar 71
+<q> c5 a4+ r f4+ g4 a4 a4+ c5+ |
+
+// Bar 72
+<q> e5 d5 r d5 e5 f5+ g5 a5 |
+
+// Bar 73
+<c> a5+ b5 c6 c6+ |
+
+// Bar 74
+<sb> d6 t |
+
+// Bar 75
+<m> d6 <c.> f5+ <qq> e5 f5+ |
+
+// Bar 76
+<c> g5 <q> r d5 <c> g5 <q> r d5 |
+
+// Bar 77
+<q> g5 d5 g5 b5 <c> d6 r |
+
+// Bar 78
+<c> c6 <q> r a5 <c> c6 <q> r a5 |
+
+// Bar 79
+<q> c6 a5 f5+ a5 <c> d5 r |
+
+// Bar 80
+<q> g5 r <c.> g5 <q> b5 a5 g5 |
+
+// Bar 81
+<q> g5 f5+ <c.> f5+ <q> a5 c6 f5+ |
+
+// Bar 82
+<q> a5 g5 <c.> g5 <q> b5 a5 g5 |
+
+// Bar 83
+<q> g5 f5+ <c.> f5+ <q> a5 c6 f5+ |
+
+// Bar 84
+<q> g5 <qq.> g5 <qqq> r <qq_grace> g5  <q> f5+ <qq> e5 f5+ <q> g5 <qq.> g5 <qqq> r <qq_grace> b5  <q> a5 <qq> g5 a5 |
+
+// Bar 85
+<q> b5 <qq.> b5 <qqq> r <qq_grace> d6  <q> c6 <qq> b5 c6 <c> d6 r |
+
+// Bar 86
+<m> d5 <c.> e5 t <qq.> e5 <qqq> r <qq_grace> d5  |
+
+// Bar 87
+<c> c5 <q.> c5 t <qq3> c5 <qqq> r <qq_grace> c5  <c> b4 <q.> b4 t <qq3> b4 <qqq> r <qq_grace> b4  |
+
+// Bar 88
+<c> a4 a4 <q> g4 f4+ e4 f4+ |
+
+// Bar 89
+<q> g4 r a4 r b4 r <c> r |
+
+// Bar 90
+<m> d5 e5 |
+
+// Bar 91
+<q> d5 c5 c5 c5 c5 b4 b4 b4 |
+
+// Bar 92
+<q> b4 a4 a4 a4 g4 f4+ e4 f4+ |
+
+// Bar 93
+<m> g4 t <q> g4 <qq> g4 <qqq> f4+ g4 <q> a4 f4+ |
+
+// Bar 94
+<m> b4 t <q> b4 <qq> b4 <qqq> a4 b4 <q> c5 a4 |
+
+// Bar 95
+<m> d5 <c> e5 f5+ |
+
+// Bar 96
+<c> g5 a5 b5 c6+ |
+
+// Bar 97
+<c.> d6 <q> a5 <q.> c6+ <qq> a5 <q.> c6+ <qq> a5 |
+
+// Bar 98
+<c.> d6 <q> a5 <q.> c6+ <qq> a5 <q.> c6+ <qq> a5 |
+
+// Bar 99
+<q> d6 a5 c6+ a5 d6 a5 c6+ a5 |
+
+// Bar 100
+<q> d6 d4 d4 d4 <c> d4 r |
+
+// Bar 101
+<c.> d5 <qq3> c5 b4 a4 <q> g4 r e5 r |
+
+// Bar 102
+<q> c5 r a4 r d5 r <c> r |
+
+// Bar 103
+<c.> b5 <qq3> a5 g5 f5+ <q> e5 r c6 r |
+
+// Bar 104
+<m> b5 <c> a5 r |
+
+// Bar 105
+<q> r d6 d6 d6 d6 d6 d6 d6 |
+
+// Bar 106
+<q> d6 d6 d6 d6 d6 c6 a5 f5+ |
+
+// Bar 107
+<q> f5+ g5 r e5 e5 d5 r f4+ |
+
+// Bar 108
+<c> g4 <q> r d5 g5 f5+ e5 d5 |
+
+// Bar 109
+<q> e5 d5 r d5 d5 d5 d5 d5 |
+
+// Bar 110
+<q> e5 d5 r d5 g5 f5+ e5 d5 |
+
+// Bar 111
+<q> e5 d5 r d5 d5 d5 d5 d5 |
+
+// Bar 112
+<q> e5 d5 <c> r <c.> e5 <qq3> d5 c5 b4 |
+
+// Bar 113
+<c> c5 r <c.> d5 <qq3> c5 b4 a4 |
+
+// Bar 114
+<c> b4 r <q> e5 <qq> f5+ g5 <q> f5+ e5 |
+
+// Bar 115
+<q> e5 d5 b4 d5 d5 c5 b4 a4 |
+
+// Bar 116
+<c> g4 <q> r d5 g5 f5+ e5 d5 |
+
+// Bar 117
+<q> e5 d5 r d5 d5 d5 d5 d5 |
+
+// Bar 118
+<q> e5 d5 r d5 g5 f5+ e5 d5 |
+
+// Bar 119
+<q> e5 d5 r d5 d5 d5 d5 d5 |
+
+// Bar 120
+<q> e5 d5 <c> r <c.> e6 <qq3> d6 c6 b5 |
+
+// Bar 121
+<c> c6 r <c.> d6 <qq3> c6 b5 a5 |
+
+// Bar 122
+<c> b5 r <q> e5 <qq> f5+ g5 <q> f5+ e5 |
+
+// Bar 123
+<q> d5 g5 b5 d6 d6 c6 b5 a5 |
+
+// Bar 124
+<q> g5 d4 e4 f4+ g4 g4 a4 <qq> g4 a4 |
+
+// Bar 125
+<q> b4 f4+ g4 a4 b4 b4 c5 <qq> b4 c5 |
+
+// Bar 126
+<q> d5 d5 d5+ <qq> c5+ d5+ <c> e5 r |
+
+// Bar 127
+<c.> e4 <q> a4 g4 f4+ e4 d4 |
+
+// Bar 128
+<q> d5 c5+ c5 b4 d5 c5+ c5 b4 |
+
+// Bar 129
+<c.> e4 <q> a4 g4 f4+ e4 d4 |
+
+// Bar 130
+<q> d5 e5 f5+ g5 d5 e5 f5+ g5 |
+
+// Bar 131
+<c> a5 r d6 r |
+
+// Bar 132
+<c> g5 <q> r d5 b4 g4 b4 d5 |
+
+// Bar 133
+<q> g5 d5 g5 b5 <c> d6 f5+ |
+
+// Bar 134
+<c> g5 <q> r d5 b4 g4 b4 d5 |
+
+// Bar 135
+<q> g5 d5 g5 b5 <c> d6 f5+ |
+
+// Bar 136
+<c> g5 r g5 r |
+
+// Bar 137
+<c> g5 <q.> g4 <qq> g4 <c> g4 r |
+
