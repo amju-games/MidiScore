@@ -31,10 +31,13 @@ TEST_CASE("Triplets", "[Triplets]")
   midi.doTimeAnalysis();                     
   midi.linkNotePairs();
 
+  const bool YES_TRIPLETS = true;
   auto events = GetEventsFromTrack(
     tpq, midi[0], TimeSig::TS_4_4, KeySig::KS_SHARP_0,
-    MakeQuantiser(TimeVal::QUAVER_TRIPLET), 0, {});
+    MakeQuantiser(TimeVal::QQQ, YES_TRIPLETS), 0, {});
 
-  REQUIRE(OutputEvents(events) == "<c> c4 d4 <q> e4 f4 <q3> g4 a4 b4");
+  REQUIRE(OutputEvents(events) == "<c> c4 d4 <q> e4 f4 <q3> g4 a4 b4 ");
+
+  REQUIRE(OutputNoteDurations(events) == "c c q q q3 q3 q3");
 }
 
