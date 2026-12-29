@@ -124,7 +124,7 @@ void AppendNoteEventToEvents(
 
 //std::cout << "Start adding note, tpq: " << tpq << "...\n";
   const bool YES_DOTS = true;
-  const auto multiples = CalcTpqMultiples(
+  auto multiples = CalcTpqMultiples(
       tpq, YES_DOTS, quantiser.AllowTriplets());
 
   int tailDuration = e.m_duration;
@@ -204,6 +204,10 @@ void AppendNoteEventToEvents(
     }
 //std::cout << " add tie..\n";
     events.emplace_back(MakeTie(head.m_end));
+
+    // Now we are tying notes onto the first note, we should now NOT
+    //  consider triplets. (Trying to minimise false positives.)
+    multiples = CalcTpqMultiples(tpq, YES_DOTS, false);
   } 
 }
 
