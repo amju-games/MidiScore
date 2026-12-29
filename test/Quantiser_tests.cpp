@@ -1,9 +1,11 @@
 #include "catch.hpp"
 #include "Event.h"
 #include "Quantiser.h"
+#include "Utils.h"
 
 using namespace MidiScore;
 
+/*
 // Create one note event 
 static Event n(int pitch, int start, int duration, int tpq) 
 {
@@ -18,6 +20,7 @@ static Event n(int pitch, int start, int duration, int tpq)
   e.SetTimeVal(tpq);
   return e;
 }
+*/
 
 TEST_CASE("Quantise duration", "[Quantiser]")
 {
@@ -31,16 +34,18 @@ TEST_CASE("Quantise duration", "[Quantiser]")
 
   SECTION("MonoQuantiser")
   {
-    auto e = n(pitch, 73, 9, tpq);
+    // n(int pitch, int start, int duration, int tpq) 
+    auto e = n(pitch, 73, 7, tpq);
     REQUIRE(e.m_unquantisedStart == 73); 
     REQUIRE(e.m_start == 73); 
-    REQUIRE(e.m_unquantisedDuration == 9);
+    REQUIRE(e.m_unquantisedDuration == 7);
     REQUIRE(e.m_duration == 8); // SetTimeVal quantised it to QQQ
 
-    MonoQuantiser q(TimeVal::CROTCHET);
-    q.QuantiseDuration(tpq, e);
+    const bool NO_TRIPLETS = false;
+    MonoQuantiser q(TimeVal::CROTCHET, NO_TRIPLETS);
+    q.QuantiseStartDuration(tpq, e); // we quantise both start and dur.
 
-    // Duration can't be smaller than quatisation resolution, because
+    // Duration can't be smaller than quantisation resolution, because
     //  it would be zero.
     REQUIRE(e.m_duration == 64); 
   }
@@ -58,22 +63,21 @@ TEST_CASE("Quantise start time", "[Quantiser]")
   {
     auto e = n(pitch, 73, duration, tpq);
 
-    MonoQuantiser q(TimeVal::CROTCHET);
-    q.QuantiseDuration(tpq, e);
+    const bool NO_TRIPLETS = false;
+    MonoQuantiser q(TimeVal::CROTCHET, NO_TRIPLETS);
+    q.QuantiseStartDuration(tpq, e);
 
     REQUIRE(e.m_unquantisedStart == 73);
-    REQUIRE(e.m_start == 73);
-    q.QuantiseStartTime(tpq, e);
     REQUIRE(e.m_start == 64);
 
     // It's ok to repeatedly call Quantise on the same event, because
     //  we retain the unquantised start.
     REQUIRE(e.m_unquantisedStart == 73);
     
-    MonoQuantiser q2(TimeVal::QQQ);
+    MonoQuantiser q2(TimeVal::QQQ, NO_TRIPLETS);
     // QQQ duration is 8/64 ticks
 
-    q2.QuantiseStartTime(tpq, e);
+    q2.QuantiseStartDuration(tpq, e);
     REQUIRE(e.m_start == 72);
   }
 
@@ -83,13 +87,14 @@ TEST_CASE("Quantise start time", "[Quantiser]")
   {
     auto e = n(pitch, 71, duration, tpq);
 
-    MonoQuantiser q(TimeVal::QQQ);
-    q.QuantiseStartTime(tpq, e);
+    const bool NO_TRIPLETS = false;
+    MonoQuantiser q(TimeVal::QQQ, NO_TRIPLETS);
+    q.QuantiseStartDuration(tpq, e);
     REQUIRE(e.m_start == 72);
 
     // Quantise to semiquaver, now lower time is closer
-    MonoQuantiser q2(TimeVal::SEMIQUAVER);
-    q2.QuantiseStartTime(tpq, e);
+    MonoQuantiser q2(TimeVal::SEMIQUAVER, NO_TRIPLETS);
+    q2.QuantiseStartDuration(tpq, e);
     REQUIRE(e.m_start == 64);
   }
 }

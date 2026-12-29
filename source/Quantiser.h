@@ -9,21 +9,20 @@ namespace MidiScore
 class Quantiser
 {
 public:
-  Quantiser(TimeVal res = TimeVal::NONE) : m_res(res) {}
+  Quantiser(TimeVal res = TimeVal::NONE, bool allowTriplets = false) : 
+    m_res(res), m_allowTriplets(allowTriplets) {}
 
   virtual ~Quantiser() = default;
 
-  // Quantise start time of one event
-  virtual void QuantiseStartTime(int tpq, Event& e) const = 0;
-
-  // Quantise duration of one event
-  virtual void QuantiseDuration(int tpq, Event& e) const = 0;
+  // Quantise start time and duration of one event
+  virtual void QuantiseStartDuration(int tpq, Event& e) const = 0;
 
   // Second pass over all events
   virtual void SecondPass(Events& events) const = 0;
 
 protected:
-  TimeVal m_res;
+  TimeVal m_res; // grid resolution
+  bool m_allowTriplets = false; // check for triplets
 };
 
 // * MakeQuantiser *
@@ -31,17 +30,16 @@ protected:
 //  (TODO add more params as required).
 // Return ref to the instance, (which will persist on the heap until 
 //  process end).
-Quantiser& MakeQuantiser(TimeVal res);
+Quantiser& MakeQuantiser(TimeVal res, bool allowTriplets);
 
 // * MonoQuantiser *
 // Quantises for a monophonic instrument; i.e. no overlapping notes.
 class MonoQuantiser : public Quantiser
 {
 public:
-  MonoQuantiser(TimeVal res) : Quantiser(res) {}
+  MonoQuantiser(TimeVal res, bool allowTriplets) : Quantiser(res, allowTriplets) {} 
 
-  void QuantiseStartTime(int tpq, Event& e) const override;
-  void QuantiseDuration(int tpq, Event& e) const override;
+  void QuantiseStartDuration(int tpq, Event& e) const override;
   void SecondPass(Events& events) const override;
 };
 
@@ -52,8 +50,7 @@ class NullQuantiser : public Quantiser
 public:
   NullQuantiser() = default;
 
-  void QuantiseStartTime([[maybe_unused]]int tpq, [[maybe_unused]] Event& e) const override {}
-  void QuantiseDuration([[maybe_unused]] int tpq, [[maybe_unused]] Event& e) const override {}
+  void QuantiseStartDuration([[maybe_unused]]int tpq, [[maybe_unused]] Event& e) const override {}
   void SecondPass([[maybe_unused]] Events& events) const override {}
 };
 }
