@@ -11,6 +11,7 @@
 
 namespace MidiScore
 {
+class Quantiser;
 enum class Clef;
 enum class KeySig;
 enum class TimeSig;
@@ -93,7 +94,9 @@ using Events = std::vector<Event>;
 //  split on bar lines correctly when there is an anacrusis.
 // Default is to NOT split notes on beats, the algo for doing it is wrong.
 void AppendNoteEventToEvents(
-  int tpq, Event e, Events& events, TimeSig ts, bool yesSplitOnBeat = false,
+  int tpq, Event e, Events& events, TimeSig ts, 
+  const Quantiser& quantiser,
+  bool yesSplitOnBeat = false,
   int anacrusisTicks = 0);
 
 // Call first, when the only events are notes, for simplicity.

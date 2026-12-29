@@ -1,0 +1,249 @@
+// Created by MIDISCORE by Juliet
+// ./midiscore files/satie-gymnopedie-1.mid --timesig 3/4 --track 2 --quant c --grid --nodate 
+// Output track 2 only.
+// Quantising to: c
+// Split poly track 2, creating 1 new tracks. Total num tracks in midi is now: 8
+// New track to output: 2
+// TPQ: 480
+// Ornamentation duration: 480 ticks (1/1 crotchet)
+// Found ornaments: 0
+// Num bars: 79
+page-w 237.000000
+// ** STAVE 0 **
+stave clef-t 3/4 key-s-2
+<m.> R |
+
+// Bar 2
+<m.> R |
+
+// Bar 3
+<m.> R |
+
+// Bar 4
+<m.> R |
+
+// Bar 5
+<c> r f5+ a5 |
+
+// Bar 6
+<c> g5 f5+ c5+ |
+
+// Bar 7
+<c> b4 c5+ d5 |
+
+// Bar 8
+<m.> a4 |
+
+// Bar 9
+<m.> f4+ t |
+
+// Bar 10
+<m.> f4+ t |
+
+// Bar 11
+<m.> f4+ t |
+
+// Bar 12
+<m.> f4+ |
+
+// Bar 13
+<c> r f5+ a5 |
+
+// Bar 14
+<c> g5 f5+ c5+ |
+
+// Bar 15
+<c> b4 c5+ d5 |
+
+// Bar 16
+<m.> a4 |
+
+// Bar 17
+<m.> c5+ |
+
+// Bar 18
+<m.> f5+ |
+
+// Bar 19
+<m.> e4 t |
+
+// Bar 20
+<m.> e4 t |
+
+// Bar 21
+<m.> e4 |
+
+// Bar 22
+<c> a4 b4 c5 |
+
+// Bar 23
+<c> e5 d5 b4 |
+
+// Bar 24
+<c> d5 c5 b4 |
+
+// Bar 25
+<m.> d5 t |
+
+// Bar 26
+<m> d5 <c> d5 |
+
+// Bar 27
+<c> e5 f5 g5 |
+
+// Bar 28
+<c> a5 c5 d5 |
+
+// Bar 29
+<c> e5 d5 b4 |
+
+// Bar 30
+<m.> d5 t |
+
+// Bar 31
+<m> d5 <c> d5 |
+
+// Bar 32
+<m.> g5 |
+
+// Bar 33
+<m.> f5+ |
+
+// Bar 34
+<c> b4 a4 b4 |
+
+// Bar 35
+<c> c5+ d5 e5 |
+
+// Bar 36
+<c> c5+ d5 e5 |
+
+// Bar 37
+<m.> f4+ |
+
+// Bar 38
+<m.> R |
+
+// Bar 39
+<m.> R |
+
+// Bar 40
+<m.> R |
+
+// Bar 41
+<m.> R |
+
+// Bar 42
+<m.> R |
+
+// Bar 43
+<m.> R |
+
+// Bar 44
+<c> r f5+ a5 |
+
+// Bar 45
+<c> g5 f5+ c5+ |
+
+// Bar 46
+<c> b4 c5+ d5 |
+
+// Bar 47
+<m.> a4 |
+
+// Bar 48
+<m.> f4+ t |
+
+// Bar 49
+<m.> f4+ t |
+
+// Bar 50
+<m.> f4+ t |
+
+// Bar 51
+<m.> f4+ |
+
+// Bar 52
+<c> r f5+ a5 |
+
+// Bar 53
+<c> g5 f5+ c5+ |
+
+// Bar 54
+<c> b4 c5+ d5 |
+
+// Bar 55
+<m.> a4 |
+
+// Bar 56
+<m.> c5+ |
+
+// Bar 57
+<m.> f5+ |
+
+// Bar 58
+<m.> e4 t |
+
+// Bar 59
+<m.> e4 t |
+
+// Bar 60
+<m.> e4 |
+
+// Bar 61
+<c> a4 b4 c5 |
+
+// Bar 62
+<c> e5 d5 b4 |
+
+// Bar 63
+<c> d5 c5 b4 |
+
+// Bar 64
+<m.> d5 t |
+
+// Bar 65
+<m> d5 <c> d5 |
+
+// Bar 66
+<c> e5 f5 g5 |
+
+// Bar 67
+<c> a5 c5 d5 |
+
+// Bar 68
+<c> e5 d5 b4 |
+
+// Bar 69
+<m.> d5 t |
+
+// Bar 70
+<m> d5 <c> d5 |
+
+// Bar 71
+<m.> g5 |
+
+// Bar 72
+<m.> f5 |
+
+// Bar 73
+<c> b4 c5 f5 |
+
+// Bar 74
+<c> e5 d5 c5 |
+
+// Bar 75
+<c> e5 d5 c5 |
+
+// Bar 76
+<m.> f4 |
+
+// Bar 77
+<m.> R |
+
+// Bar 78
+<m.> R |
+
+// Bar 79
+<m.> R |
+

@@ -13,6 +13,7 @@
 #include "KeySig.h"
 #include "MidiScore.h" // OutputEvents
 #include "Pitch.h"
+#include "Quantiser.h"
 #include "TimeSig.h"
 #include "TimeVal.h"
 
@@ -92,49 +93,6 @@ static Event MakeTimeSet(int tpq, int time)
   return e;
 }
 
-static const std::vector<std::tuple<int, TimeVal, int>> 
-  GetTpqMultiples(int tpq, bool withDots = true)
-{
-  // Set up sequence of exact multiples of tpq. 
-  // Each element here is tpq multiple, time val, and number of dots.
-  // (Could insert more elements to support double dots.)
-  // Not static, tpq can be different each time!
-  if (!withDots)
-  {
-    return
-    { 
-      { tpq / 8,      TimeVal::QQQ,         0 }, // qqq
-      { tpq / 4,      TimeVal::SEMIQUAVER,  0 }, // qq
-      { tpq / 2,      TimeVal::QUAVER,      0 }, // q
-      { tpq,          TimeVal::CROTCHET,    0 }, // c
-      { 2 * tpq,      TimeVal::MINIM,       0 }, // m
-      { 4 * tpq,      TimeVal::SEMIBREVE,   0 }, // sb
-      { 8 * tpq,      TimeVal::SB2,         0 }, // sb2
-      { 16 * tpq,     TimeVal::SB4,         0 }, // sb4
-    };
-  }
-
-  return
-  { 
-    { tpq / 8,      TimeVal::QQQ,         0 }, // qqq
-    { 3 * tpq / 16, TimeVal::QQQ,         1 }, // qqq.
-    { tpq / 4,      TimeVal::SEMIQUAVER,  0 }, // qq
-    { 3 * tpq / 8,  TimeVal::SEMIQUAVER,  1 }, // qq.
-    { tpq / 2,      TimeVal::QUAVER,      0 }, // q
-    { 3 * tpq / 4,  TimeVal::QUAVER,      1 }, // q.
-    { tpq,          TimeVal::CROTCHET,    0 }, // c
-    { 3 * tpq / 2,  TimeVal::CROTCHET,    1 }, // c.
-    { 2 * tpq,      TimeVal::MINIM,       0 }, // m
-    { 3 * tpq,      TimeVal::MINIM,       1 }, // m.
-    { 4 * tpq,      TimeVal::SEMIBREVE,   0 }, // sb
-    { 6 * tpq,      TimeVal::SEMIBREVE,   1 }, // sb.
-    { 8 * tpq,      TimeVal::SB2,         0 }, // sb2
-    { 12 * tpq,     TimeVal::SB2,         1 }, // sb2.
-    { 16 * tpq,     TimeVal::SB4,         0 }, // sb4
-    { 24 * tpq,     TimeVal::SB4,         1 }, // sb4.
-  };
-}
-
 // Calc the end time of the bar that `pos` is in, or, equivalently,
 //  the start time of the next bar.
 int CalcEndOfBar(int tpq, int pos, TimeSig ts, int anacrusisTicks)
@@ -154,7 +112,9 @@ int CalcEndOfBar(int tpq, int pos, TimeSig ts, int anacrusisTicks)
 }
 
 void AppendNoteEventToEvents(
-  int tpq, Event e, Events& events, TimeSig ts, bool yesSplitOnBeat, 
+  int tpq, Event e, Events& events, TimeSig ts, 
+  const Quantiser& quantiser,
+  bool yesSplitOnBeat, 
   int anacrusisTicks)
 {
   // Get TimeVal of note, with "tail", the extra bit.
@@ -163,7 +123,10 @@ void AppendNoteEventToEvents(
   // Same for rests, but no ties. 
 
 //std::cout << "Start adding note, tpq: " << tpq << "...\n";
-  const auto multiples = GetTpqMultiples(tpq);
+  const bool YES_DOTS = true;
+  auto multiples = CalcTpqMultiples(
+      tpq, YES_DOTS, quantiser.AllowTriplets());
+
   int tailDuration = e.m_duration;
   int start = e.m_start;
 
@@ -241,6 +204,10 @@ void AppendNoteEventToEvents(
     }
 //std::cout << " add tie..\n";
     events.emplace_back(MakeTie(head.m_end));
+
+    // Now we are tying notes onto the first note, we should now NOT
+    //  consider triplets. (Trying to minimise false positives.)
+    multiples = CalcTpqMultiples(tpq, YES_DOTS, false);
   } 
 }
 
@@ -384,7 +351,7 @@ void Event::SetTimeVal(int tpq)
   //  and end times to the 'perfect', exact values. This will avoid 
   //  inserting crazy rests between note events with funny durations.
   //
-  const auto multiples = GetTpqMultiples(tpq);
+  const auto multiples = CalcTpqMultiples(tpq);
 
   // Get first element >= m_duration
   auto it = std::lower_bound(multiples.begin(), multiples.end(), m_duration, 
@@ -482,7 +449,7 @@ Events::iterator SplitInsertRest(
 
   // Only use dotted rests in compound time sigs
   //  OR if it's a whole bar rest.
-  const auto multiples = GetTpqMultiples(tpq, allowDottedRests);
+  const auto multiples = CalcTpqMultiples(tpq, allowDottedRests);
   int tailDuration = duration;
 
   // Result rests go in here first, then we add the whole lot at the end.

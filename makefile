@@ -14,9 +14,9 @@ WARNINGS=-Wall
 INCLUDES=\
   -I source -I midifile/include
 
-CFLAGS=-c $(WARNINGS) $(INCLUDES) -std=c++20 -g -O0
+CFLAGS=-c $(WARNINGS) $(INCLUDES) -std=c++20 -O0 -fsanitize=address -g -glldb
 
-LDFLAGS=
+LDFLAGS=-fsanitize=address -g -glldb
 
 SOURCES=$(wildcard source/*.cpp) $(wildcard midifile/src/*.cpp)
 

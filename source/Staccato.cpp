@@ -34,9 +34,8 @@ int StaccatoPass(Events& events)
     {
       e.m_end += e.m_duration;
       e.m_duration += e.m_duration;
-      // TODO Recalc time val properly?
       // Double timeval (next timeval is double). Dots stay as they are.
-      e.m_timeVal = TimeVal(static_cast<int>(e.m_timeVal) + 1); 
+      e.m_timeVal = Double(e.m_timeVal);
       e.m_isStacc = true;
       ++res;
     }

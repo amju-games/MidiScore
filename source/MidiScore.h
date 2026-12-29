@@ -40,6 +40,9 @@ struct Flags
 
   // If true, detect and mark up ornaments.
   bool detectOrnaments = false;
+
+  // If true, Quantiser checks for triplets.
+  bool allowTriplets = false;
 };
 
 // Output midi file as juliet shorthand notation, for reading 

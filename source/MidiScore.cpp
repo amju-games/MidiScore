@@ -112,13 +112,11 @@ static void AddEventToVec(
       e.m_unquantisedStart = mev.tick;
       e.m_unquantisedDuration = mev.getTickDuration();
 
-      quantiser.QuantiseStartTime(tpq, e);
+      quantiser.QuantiseStartDuration(tpq, e);
 
-      // Set duration to the closest multiple of tpqs in the quant resolution.
       // But don't set the timeval to the closest timeval. That would
       //  obliterate crucial timing info -- we might need to split the
       //  note to capture its length.
-      quantiser.QuantiseDuration(tpq, e);
 
       e.m_end = e.m_start + e.m_duration;
 
@@ -133,7 +131,8 @@ static void AddEventToVec(
       // TimeVal is NOT set yet! In this function we decide whether or
       //  not to split the note, and then assign TimeVals based on that.
       const bool NO_SPLIT_ON_BEATS = false;
-      AppendNoteEventToEvents(tpq, e, events, ts, NO_SPLIT_ON_BEATS, anacrusisTicks);
+      AppendNoteEventToEvents(tpq, e, events, ts, 
+          quantiser, NO_SPLIT_ON_BEATS, anacrusisTicks);
     }
   }
 }
@@ -553,7 +552,7 @@ std::string ToString(
   // E.g. if no quant res set, create a null quantiser that does nothing.
   // We will start off with a quantiser impl that chops durations so there
   //  are no chords, then add a different impl later when required.
-  const Quantiser& quantiser = MakeQuantiser(quantRes); 
+  const Quantiser& quantiser = MakeQuantiser(quantRes, flags.allowTriplets); 
 
   int anacrusisTicks = GetAnacrusisTicks(anacrusis, tpq); 
   // number of tpq ticks in first, incomplete bar
