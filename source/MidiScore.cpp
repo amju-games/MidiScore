@@ -63,12 +63,21 @@ static void AddOrnaments(
           return start < e.m_start; 
         });
 
+      if (it->IsBarLine())
+      {
+        //std::cout << "// Insert ornament: hopping over bar line.\n";
+        // TODO Some sort of check for the end of the piece
+        ++it;
+      }
+
+      /*
       std::cout << "// Insert " 
         << o.ToString(KeySig::KS_SHARP_0) 
         << " (time " << o.m_start
         << ") at event: " << it->ToString()
         << " in bar " << barNum
         << "\n";
+      */
 
       searchBegin = events.insert(it, MakeOrnamentEvent(o));
     }

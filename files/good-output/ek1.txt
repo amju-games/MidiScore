@@ -1,4 +1,4 @@
-// Created by MIDISCORE by Juliet
+// Created by MIDISCORE by Juliet, 2026-12-29 16:38:20
 // ./midiscore /Users/juliet/ek1.mid --track 1 --timesig 4/4 --grid --triplets --quant qqq 
 // Output track 1 only.
 // Quantising to: qqq
@@ -11,15 +11,19 @@
 // Insert <qq_grace> g5  (time 12650) at event: <q> f5+ in bar 9
 // Insert <qq_grace> b5  (time 13418) at event: <q> a5 in bar 9
 // Insert <qq_grace> d6  (time 14186) at event: <q> c6 in bar 10
-// Insert <qq_grace> d5  (time 16874) at event: | in bar 11
+// Insert ornament: hopping over bar line.
+// Insert <qq_grace> d5  (time 16874) at event: <c> c5 in bar 11
 // Insert <qq_grace> c5  (time 17642) at event: <c> b4 in bar 12
-// Insert <qq_grace> b4  (time 18410) at event: | in bar 12
+// Insert ornament: hopping over bar line.
+// Insert <qq_grace> b4  (time 18410) at event: <c> a4 in bar 12
 // Insert <qq_grace> g5  (time 127850) at event: <q> f5+ in bar 84
 // Insert <qq_grace> b5  (time 128618) at event: <q> a5 in bar 84
 // Insert <qq_grace> d6  (time 129386) at event: <q> c6 in bar 85
-// Insert <qq_grace> d5  (time 132074) at event: | in bar 86
+// Insert ornament: hopping over bar line.
+// Insert <qq_grace> d5  (time 132074) at event: <c> c5 in bar 86
 // Insert <qq_grace> c5  (time 132842) at event: <c> b4 in bar 87
-// Insert <qq_grace> b4  (time 133610) at event: | in bar 87
+// Insert ornament: hopping over bar line.
+// Insert <qq_grace> b4  (time 133610) at event: <c> a4 in bar 87
 page-w 411.000000
 // ** STAVE 0 **
 stave clef-t 4/4 key-s-1
@@ -53,13 +57,13 @@ stave clef-t 4/4 key-s-1
 <q> b5 <qq.> b5 <qqq> r <qq_grace> d6  <q> c6 <qq> b5 c6 <c> d6 r |
 
 // Bar 11
-<m> d5 <c.> e5 t <qq.> e5 <qqq> r <qq_grace> d5  |
+<m> d5 <c.> e5 t <qq.> e5 <qqq> r |
 
 // Bar 12
-<c> c5 <q.> c5 t <qqq> c5 r <qq_grace> c5  <c> b4 <q.> b4 t <qqq> b4 r <qq_grace> b4  |
+<qq_grace> d5  <c> c5 <q.> c5 t <qqq> c5 r <qq_grace> c5  <c> b4 <q.> b4 t <qqq> b4 r |
 
 // Bar 13
-<c> a4 a4 <q> g4 f4+ e4 f4+ |
+<qq_grace> b4  <c> a4 a4 <q> g4 f4+ e4 f4+ |
 
 // Bar 14
 <q> g4 r a4 r b4 r <c> r |
@@ -278,13 +282,13 @@ stave clef-t 4/4 key-s-1
 <q> b5 <qq.> b5 <qqq> r <qq_grace> d6  <q> c6 <qq> b5 c6 <c> d6 r |
 
 // Bar 86
-<m> d5 <c.> e5 t <qq.> e5 <qqq> r <qq_grace> d5  |
+<m> d5 <c.> e5 t <qq.> e5 <qqq> r |
 
 // Bar 87
-<c> c5 <q.> c5 t <qqq> c5 r <qq_grace> c5  <c> b4 <q.> b4 t <qqq> b4 r <qq_grace> b4  |
+<qq_grace> d5  <c> c5 <q.> c5 t <qqq> c5 r <qq_grace> c5  <c> b4 <q.> b4 t <qqq> b4 r |
 
 // Bar 88
-<c> a4 a4 <q> g4 f4+ e4 f4+ |
+<qq_grace> b4  <c> a4 a4 <q> g4 f4+ e4 f4+ |
 
 // Bar 89
 <q> g4 r a4 r b4 r <c> r |
