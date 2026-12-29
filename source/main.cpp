@@ -30,6 +30,7 @@ static const auto SPLITPOLY = "--splitpoly";
 static const auto STAC = "--stac";
 static const auto ORN = "--orn";
 static const auto NODATE = "--nodate";
+static const auto TRIPLETS = "--triplets";
 
 static const auto USAGE_STRING = 
 R"(midiscore - convert midi file to juliet compact notation.
@@ -61,6 +62,7 @@ Options:
   --stac        Prefer staccato notation where possible.
   --orn         Mark up ornaments (grace notes, trills, turns, mordents).
   --nodate      No date/timestamp in output.
+  --triplets    Allow for triplets in midi input.
 )";
 
 static std::string NowToString()
@@ -123,6 +125,9 @@ int main(int argc, const char** argv)
   }
 
   MidiScore::Flags flags;
+
+  // Triplets option
+  flags.allowTriplets = check_flag(cl, TRIPLETS);
 
   // All clefs option
   flags.allClefs = check_flag(cl, ALL_CLEFS);
