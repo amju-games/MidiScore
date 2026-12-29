@@ -13,6 +13,7 @@
 #include "KeySig.h"
 #include "MidiScore.h" // OutputEvents
 #include "Pitch.h"
+#include "Quantiser.h"
 #include "TimeSig.h"
 #include "TimeVal.h"
 
@@ -111,7 +112,9 @@ int CalcEndOfBar(int tpq, int pos, TimeSig ts, int anacrusisTicks)
 }
 
 void AppendNoteEventToEvents(
-  int tpq, Event e, Events& events, TimeSig ts, bool yesSplitOnBeat, 
+  int tpq, Event e, Events& events, TimeSig ts, 
+  const Quantiser& quantiser,
+  bool yesSplitOnBeat, 
   int anacrusisTicks)
 {
   // Get TimeVal of note, with "tail", the extra bit.
@@ -120,7 +123,10 @@ void AppendNoteEventToEvents(
   // Same for rests, but no ties. 
 
 //std::cout << "Start adding note, tpq: " << tpq << "...\n";
-  const auto multiples = CalcTpqMultiples(tpq);
+  const bool YES_DOTS = true;
+  const auto multiples = CalcTpqMultiples(
+      tpq, YES_DOTS, quantiser.AllowTriplets());
+
   int tailDuration = e.m_duration;
   int start = e.m_start;
 

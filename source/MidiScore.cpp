@@ -131,7 +131,8 @@ static void AddEventToVec(
       // TimeVal is NOT set yet! In this function we decide whether or
       //  not to split the note, and then assign TimeVals based on that.
       const bool NO_SPLIT_ON_BEATS = false;
-      AppendNoteEventToEvents(tpq, e, events, ts, NO_SPLIT_ON_BEATS, anacrusisTicks);
+      AppendNoteEventToEvents(tpq, e, events, ts, 
+          quantiser, NO_SPLIT_ON_BEATS, anacrusisTicks);
     }
   }
 }

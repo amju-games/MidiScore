@@ -5,6 +5,7 @@
 #include "catch.hpp"
 #include "Event.h" 
 #include "MidiScore.h"
+#include "Quantiser.h"
 #include "TimeSig.h"
 #include "Utils.h"
 
@@ -189,6 +190,7 @@ TEST_CASE("Append notes to events, split note if required", "[Events]")
   //  so splits need to be in the right place.)
 
   const int tpq = 8;
+  NullQuantiser q;
 
   SECTION("split notes fit in one bar")
   {
@@ -197,7 +199,7 @@ TEST_CASE("Append notes to events, split note if required", "[Events]")
     // 3.5 (7/2) tpqs: = m + c + q   (m is 2, m. is 3, q is 0.5)
     // Result: m. q
     e.m_end = e.m_duration = tpq * 7 / 2;
-    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_4_4);
+    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_4_4, q);
     REQUIRE(events.size() == 3);
     REQUIRE(events[0].IsNote());
     REQUIRE(events[0].m_timeVal == TimeVal::MINIM);
@@ -229,7 +231,7 @@ TEST_CASE("Append notes to events, split note if required", "[Events]")
     // Result: c t [notional bar line] m t q
     e.m_start = 3 * tpq;
     e.m_duration = tpq * 7 / 2;
-    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_4_4);
+    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_4_4, q);
     REQUIRE(events.size() == 5);
     REQUIRE(OutputNoteDurations(events) == "c t m t q");
 
@@ -248,7 +250,7 @@ TEST_CASE("Append notes to events, split note if required", "[Events]")
     // 2.5 (5/2) tpqs: = m + q   (m is 2, q is 0.5)
     // Result: m t q
     e.m_end = e.m_duration = tpq * 5 / 2;
-    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_4_4);
+    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_4_4, q);
     REQUIRE(OutputNoteDurations(events) == "m t q");
   }
 
@@ -261,7 +263,7 @@ TEST_CASE("Append notes to events, split note if required", "[Events]")
     // Result: c t [|] c t q  OR c t c.  if we don't split on beats.
     e.m_start = 1 * tpq;
     e.m_duration = tpq * 5 / 2;
-    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_2_4);
+    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_2_4, q);
     REQUIRE(OutputNoteDurations(events) == "c t c.");
   }
 
@@ -273,7 +275,7 @@ TEST_CASE("Append notes to events, split note if required", "[Events]")
     // Result: c t [|] c t q -- oh, actually it's:  c t c.  - dotted crotchet works.
     e.m_start = 2 * tpq;
     e.m_duration = tpq * 5 / 2;
-    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_3_4);
+    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_3_4, q);
     REQUIRE(OutputNoteDurations(events) == "c t c.");
   }
 
@@ -284,7 +286,7 @@ TEST_CASE("Append notes to events, split note if required", "[Events]")
     // 6.5 tpqs: = sb + m + q   (sb is 4, m is 2, q is 0.5)
     // Result: sb t m t q
     e.m_end = e.m_duration = tpq * 13 / 2;
-    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_4_4);
+    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_4_4, q);
     REQUIRE(OutputNoteDurations(events) == "sb t m t q");
   }
 
@@ -295,7 +297,7 @@ TEST_CASE("Append notes to events, split note if required", "[Events]")
     // 6.5 tpqs: = sb + m + q 
     // Result: m. t m. t q
     e.m_end = e.m_duration = tpq * 13 / 2;
-    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_3_4);
+    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_3_4, q);
     REQUIRE(OutputNoteDurations(events) == "m. t m. t q");
   }
 
@@ -305,7 +307,7 @@ TEST_CASE("Append notes to events, split note if required", "[Events]")
     Event e;
     // 5 crotchets in 3/4, should be m. t m
     e.m_end = e.m_duration = tpq * 5;
-    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_3_4);
+    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_3_4, q);
     REQUIRE(OutputNoteDurations(events) == "m. t m");
   }
 
@@ -316,7 +318,7 @@ TEST_CASE("Append notes to events, split note if required", "[Events]")
     // 6.5 tpqs: = sb + m + q 
     // Result: m t m t m t q
     e.m_end = e.m_duration = tpq * 13 / 2;
-    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_2_4);
+    AppendNoteEventToEvents(tpq, e, events, TimeSig::TS_2_4, q);
     REQUIRE(OutputNoteDurations(events) == "m t m t m t q");
   }
 }
@@ -328,6 +330,7 @@ TEST_CASE("Notes split on beats", "[Events]")
   //  duration, adding ties.
 
   const int tpq = 100; // ticks per quarter note
+  NullQuantiser q;
   Events events;
 
   // pitch, start, duration, tpq
@@ -337,8 +340,8 @@ TEST_CASE("Notes split on beats", "[Events]")
   // We need to go through this function to split the notes.
   // This is what gets called for midi events.
   const bool yesSplitOnBeats = true;
-  AppendNoteEventToEvents(tpq, event1, events, TimeSig::TS_4_4, yesSplitOnBeats);
-  AppendNoteEventToEvents(tpq, event2, events, TimeSig::TS_4_4, yesSplitOnBeats);
+  AppendNoteEventToEvents(tpq, event1, events, TimeSig::TS_4_4, q, yesSplitOnBeats);
+  AppendNoteEventToEvents(tpq, event2, events, TimeSig::TS_4_4, q, yesSplitOnBeats);
 
 //std::cout << OutputEvents(events);
   // <q> 60 62 t <c> 62 t <q> 62 

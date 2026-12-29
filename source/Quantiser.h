@@ -20,6 +20,8 @@ public:
   // Second pass over all events
   virtual void SecondPass(Events& events) const = 0;
 
+  bool AllowTriplets() const { return m_allowTriplets; }
+  
 protected:
   TimeVal m_res; // grid resolution
   bool m_allowTriplets = false; // check for triplets

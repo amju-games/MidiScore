@@ -7,7 +7,7 @@ namespace MidiScore
 {
 Quantiser& MakeQuantiser(TimeVal res, bool triplets)
 {
-  static Quantiser* q = new MonoQuantiser(res, triplets);
+  Quantiser* q = new MonoQuantiser(res, triplets);
   return *q;
 }
 
