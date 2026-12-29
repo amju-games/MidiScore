@@ -159,27 +159,49 @@ TimeVal Double(TimeVal tv)
 }
 
 const std::vector<std::tuple<int, TimeVal, int>>
-  CalcTpqMultiples(int tpq, bool withDots, bool withTriplets)
+  CalcTpqsTriplets(int tpq)
 {
   // Set up sequence of exact multiples of tpq.
   // Each element here is tpq multiple, time val, and number of dots.
   // (Could insert more elements to support double dots.)
   // Not static, tpq can be different each time!
-  if (!withDots)
+  return
   {
-    return
-    {
-      { tpq / 8,      TimeVal::QQQ,         0 }, // qqq
-      { tpq / 4,      TimeVal::SEMIQUAVER,  0 }, // qq
-      { tpq / 2,      TimeVal::QUAVER,      0 }, // q
-      { tpq,          TimeVal::CROTCHET,    0 }, // c
-      { 2 * tpq,      TimeVal::MINIM,       0 }, // m
-      { 4 * tpq,      TimeVal::SEMIBREVE,   0 }, // sb
-      { 8 * tpq,      TimeVal::SB2,         0 }, // sb2
-      { 16 * tpq,     TimeVal::SB4,         0 }, // sb4
-    };
-  }
+    { tpq / 8,      TimeVal::QQQ,              0 }, // qqq
+    { tpq / 6,      TimeVal::SEMI_TRIPLET,     0 }, // qq3
+    { tpq / 4,      TimeVal::SEMIQUAVER,       0 }, // qq
+    { tpq / 3,      TimeVal::QUAVER_TRIPLET,   0 }, // q3
+    { tpq / 2,      TimeVal::QUAVER,           0 }, // q
+    { tpq * 2 / 3,  TimeVal::CROTCHET_TRIPLET, 0 }, // c3
+    { tpq,          TimeVal::CROTCHET,         0 }, // c
+    { 2 * tpq,      TimeVal::MINIM,            0 }, // m
+    { 4 * tpq,      TimeVal::SEMIBREVE,        0 }, // sb
+    { 8 * tpq,      TimeVal::SB2,              0 }, // sb2
+    { 16 * tpq,     TimeVal::SB4,              0 }, // sb4
+  };
+}
 
+const std::vector<std::tuple<int, TimeVal, int>>
+  CalcTpqs(int tpq)
+{
+  // NO TRIPLETS
+  return
+  {
+    { tpq / 8,      TimeVal::QQQ,         0 }, // qqq
+    { tpq / 4,      TimeVal::SEMIQUAVER,  0 }, // qq
+    { tpq / 2,      TimeVal::QUAVER,      0 }, // q
+    { tpq,          TimeVal::CROTCHET,    0 }, // c
+    { 2 * tpq,      TimeVal::MINIM,       0 }, // m
+    { 4 * tpq,      TimeVal::SEMIBREVE,   0 }, // sb
+    { 8 * tpq,      TimeVal::SB2,         0 }, // sb2
+    { 16 * tpq,     TimeVal::SB4,         0 }, // sb4
+  };
+}
+
+const std::vector<std::tuple<int, TimeVal, int>>
+  CalcTpqsDots(int tpq)
+{
+  // NO TRIPLETS
   return
   {
     { tpq / 8,      TimeVal::QQQ,         0 }, // qqq
@@ -200,5 +222,41 @@ const std::vector<std::tuple<int, TimeVal, int>>
     { 24 * tpq,     TimeVal::SB4,         1 }, // sb4.
   };
 }
+
+const std::vector<std::tuple<int, TimeVal, int>>
+  CalcTpqsDotsTriplets(int tpq)
+{
+  return
+  {
+    { tpq / 8,      TimeVal::QQQ,         0 }, // qqq
+    { tpq / 6,      TimeVal::SEMI_TRIPLET,     0 }, // qq3
+    { 3 * tpq / 16, TimeVal::QQQ,         1 }, // qqq.
+    { tpq / 4,      TimeVal::SEMIQUAVER,  0 }, // qq
+    { tpq / 3,      TimeVal::QUAVER_TRIPLET,   0 }, // q3
+    { 3 * tpq / 8,  TimeVal::SEMIQUAVER,  1 }, // qq.
+    { tpq / 2,      TimeVal::QUAVER,      0 }, // q
+    { tpq * 2 / 3,  TimeVal::CROTCHET_TRIPLET, 0 }, // c3
+    { 3 * tpq / 4,  TimeVal::QUAVER,      1 }, // q.
+    { tpq,          TimeVal::CROTCHET,    0 }, // c
+    { 3 * tpq / 2,  TimeVal::CROTCHET,    1 }, // c.
+    { 2 * tpq,      TimeVal::MINIM,       0 }, // m
+    { 3 * tpq,      TimeVal::MINIM,       1 }, // m.
+    { 4 * tpq,      TimeVal::SEMIBREVE,   0 }, // sb
+    { 6 * tpq,      TimeVal::SEMIBREVE,   1 }, // sb.
+    { 8 * tpq,      TimeVal::SB2,         0 }, // sb2
+    { 12 * tpq,     TimeVal::SB2,         1 }, // sb2.
+    { 16 * tpq,     TimeVal::SB4,         0 }, // sb4
+    { 24 * tpq,     TimeVal::SB4,         1 }, // sb4.
+  };
+}
+
+const std::vector<std::tuple<int, TimeVal, int>>
+  CalcTpqMultiples(int tpq, bool withDots, bool withTriplets)
+{
+  if (withDots & withTriplets) return CalcTpqsDotsTriplets(tpq);
+  if (!withDots & withTriplets) return CalcTpqsTriplets(tpq);
+  if (withDots & !withTriplets) return CalcTpqsDots(tpq);
+  return CalcTpqs(tpq);
+} 
 }
 

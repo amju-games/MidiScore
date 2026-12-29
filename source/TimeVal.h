@@ -52,6 +52,7 @@ int CalcTpqMultipleForTimeVal(int tpq, TimeVal t);
 // If withDots is true, the vec includes dotted time values.
 // If withTriplets is true, the vec includes triplet time values.
 const std::vector<std::tuple<int, TimeVal, int>>
-  CalcTpqMultiples(int tpq, bool withDots = true, bool withTriplets = false);
+  CalcTpqMultiples(int tpq, bool withDots = true, 
+  bool withTriplets = true);
 }
 
