@@ -56,7 +56,7 @@ stave clef-t 4/4 key-s-1
 <m> d5 <c.> e5 t <qq.> e5 <qqq> r <qq_grace> d5  |
 
 // Bar 12
-<c> c5 <q.> c5 t <qq3> c5 <qqq> r <qq_grace> c5  <c> b4 <q.> b4 t <qq3> b4 <qqq> r <qq_grace> b4  |
+<c> c5 <q.> c5 t <qqq> c5 r <qq_grace> c5  <c> b4 <q.> b4 t <qqq> b4 r <qq_grace> b4  |
 
 // Bar 13
 <c> a4 a4 <q> g4 f4+ e4 f4+ |
@@ -281,7 +281,7 @@ stave clef-t 4/4 key-s-1
 <m> d5 <c.> e5 t <qq.> e5 <qqq> r <qq_grace> d5  |
 
 // Bar 87
-<c> c5 <q.> c5 t <qq3> c5 <qqq> r <qq_grace> c5  <c> b4 <q.> b4 t <qq3> b4 <qqq> r <qq_grace> b4  |
+<c> c5 <q.> c5 t <qqq> c5 r <qq_grace> c5  <c> b4 <q.> b4 t <qqq> b4 r <qq_grace> b4  |
 
 // Bar 88
 <c> a4 a4 <q> g4 f4+ e4 f4+ |
